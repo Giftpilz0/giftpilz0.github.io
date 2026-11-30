@@ -17,7 +17,7 @@ ansibleRole:
   - name: opencloud_version
     type: str
     description: Container image version.
-    default: 9.1.0
+    default: 9.2.0
   - name: opencloud_autoupdate
     type: bool
     description: Enable podman auto-update for this container.
@@ -112,7 +112,7 @@ ansibleRole:
   - name: opencloud_collabora_version
     type: str
     description: Collabora container image version.
-    default: 26.04.6.1.1
+    default: 26.04.6.2.1
   - name: opencloud_collabora_proof_key_image
     type: str
     description: Image name without tag.
@@ -164,7 +164,7 @@ ansibleRole:
   - name: opencloud_radicale_version
     type: str
     description: Radicale container image version.
-    default: v3.9.0
+    default: v3.9.2
   - name: opencloud_imagor_enabled
     type: bool
     description: Generate thumbnails with imagor, adding HEIC, HEIF and AVIF previews.
@@ -176,7 +176,7 @@ ansibleRole:
   - name: opencloud_imagor_version
     type: str
     description: Imagor container image version.
-    default: 1.10.4
+    default: 1.10.5
   - name: opencloud_imagor_port
     type: int
     description: Port imagor listens on inside the pod.
