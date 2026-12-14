@@ -21,7 +21,7 @@ ansibleRole:
   - name: lego_tag
     type: str
     description: Lego release version.
-    default: 5.7.0
+    default: 5.10.2
   - name: lego_arch
     type: str
     description: Lego release architecture.
@@ -244,7 +244,7 @@ ansibleRole:
   - name: lego_certificate_defaults
     type: dict
     description: values for keys missing in lego_certificates entries (merged recursively).
-    default: "key_type: EC256\naccount_id: '{{ lego_acme_email }}'\nextra_args: []\nrenewal:\n  threshold: '{{ lego_renewal_threshold }}'\nchallenge:\n  environment: {}\nhooks:\n  changed: []\ndeploy: {}"
+    default: "key_type: EC384\naccount_id: '{{ lego_acme_email }}'\nextra_args: []\nrenewal:\n  threshold: '{{ lego_renewal_threshold }}'\nchallenge:\n  environment: {}\nhooks:\n  changed: []\ndeploy: {}"
   - name: lego_default_deploy_directory_mode
     type: str
     description: default mode for Linux certificate deployment directories.

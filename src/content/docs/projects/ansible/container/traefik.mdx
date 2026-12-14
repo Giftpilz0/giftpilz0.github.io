@@ -17,7 +17,7 @@ ansibleRole:
   - name: traefik_version
     type: str
     description: Container image version.
-    default: v3.8.0
+    default: v3.8.2
   - name: traefik_autoupdate
     type: bool
     description: Enable podman auto-update for this container.
@@ -42,6 +42,10 @@ ansibleRole:
     type: str
     description: Host IP to bind exposed ports to.
     default: '{{ ansible_facts[''default_ipv4''][''address''] }}'
+  - name: traefik_socket_activation
+    type: bool
+    description: Hand the host ports to Traefik as systemd sockets, so it sees the client IPs.
+    default: 'false'
   - name: traefik_acme_enabled
     type: bool
     description: Enable ACME/Let's Encrypt certificates.
@@ -54,6 +58,16 @@ ansibleRole:
     type: str
     description: ACME CA server URL.
     default: https://acme-v02.api.letsencrypt.org/directory
+  - name: traefik_acme_key_type
+    type: str
+    description: Private-key type of the ACME certificates.
+    default: EC384
+    choices:
+    - EC256
+    - EC384
+    - RSA2048
+    - RSA4096
+    - RSA8192
   - name: traefik_acme_challenge_type
     type: str
     description: ACME challenge type (dns, http, or tls).
@@ -118,6 +132,10 @@ ansibleRole:
     type: int
     description: Access log channel buffer size.
     default: '10'
+  - name: traefik_access_log_headers
+    type: list[str]
+    description: Request headers kept in the access log.
+    default: '[]'
   - name: traefik_ping_internal_port
     type: int
     description: Port of the ping endpoint used by the health check, bound to 127.0.0.1.
@@ -169,7 +187,9 @@ ansibleRole:
 
       large_downloads: false
 
-      insecure_skip_verify: false'
+      insecure_skip_verify: false
+
+      access_log: true'
   - name: traefik_tcp_services
     type: list[dict]
     description: TCP service/router definitions.
@@ -181,7 +201,9 @@ ansibleRole:
 
       acme_enabled: false
 
-      tls_passthrough: false'
+      tls_passthrough: false
+
+      proxy_protocol: false'
   - name: traefik_environment_vars
     type: dict
     description: Extra environment variables for the container.

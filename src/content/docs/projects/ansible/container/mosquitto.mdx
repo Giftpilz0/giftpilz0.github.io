@@ -52,6 +52,14 @@ ansibleRole:
     default: '- 1883:1883
 
       - 9001:9001'
+  - name: mosquitto_proxy_protocol_enabled
+    type: bool
+    description: Add a listener that takes the client address from the PROXY protocol (v2).
+    default: 'false'
+  - name: mosquitto_proxy_protocol_port
+    type: int
+    description: Port of the PROXY protocol listener; not published, only for Traefik.
+    default: '1884'
   - name: mosquitto_users
     type: dict
     description: Map of username to clear-text password; hashes are generated during deployment.
