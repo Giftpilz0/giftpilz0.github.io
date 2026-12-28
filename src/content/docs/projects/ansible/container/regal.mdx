@@ -1,0 +1,105 @@
+---
+title: regal
+description: Deploy Regal (music library and player) as a Podman Quadlet pod.
+tableOfContents: false
+ansibleRole:
+  collection: giftpilz0.container
+  name: regal
+  variables:
+  - name: podman_user
+    type: str
+    description: System user for rootless Podman operations.
+    default: '{{ ansible_user }}'
+  - name: regal_image
+    type: str
+    description: Regal image without tag.
+    default: ghcr.io/giftpilz0/regal
+  - name: regal_version
+    type: str
+    description: Regal image tag.
+    default: edge
+  - name: regal_autoupdate
+    type: bool
+    description: Enable Podman registry auto-update for Regal.
+    default: 'true'
+  - name: regal_user
+    type: str
+    description: UID and GID that own the files in the volume.
+    default: 10001:10001
+  - name: regal_network_enabled
+    type: bool
+    description: Create and manage the Podman network.
+    default: 'true'
+  - name: regal_network_name
+    type: str
+    description: Podman network name.
+    default: regal-internal
+  - name: regal_network_driver
+    type: str
+    description: Podman network driver.
+    default: bridge
+  - name: regal_port_map_enabled
+    type: bool
+    description: Publish the Regal port directly on the host.
+    default: 'false'
+  - name: regal_bind_ip
+    type: str
+    description: Host IP for optional direct port publishing.
+    default: 127.0.0.1
+  - name: regal_port_map
+    type: list[str]
+    description: Host-to-container port mappings.
+    default: '- 8080:8080'
+  - name: regal_volume_name
+    type: str
+    description: Podman volume with the music, phone copies, settings and database.
+    default: regal-data
+  - name: regal_base_url
+    type: str
+    description: Public URL of Regal, e.g. https://music.example.com.
+    default: '""'
+  - name: regal_oidc_issuer_url
+    type: str
+    description: OIDC issuer (Keycloak realm URL).
+    default: '""'
+  - name: regal_oidc_client_id
+    type: str
+    description: OIDC client ID.
+    default: regal
+  - name: regal_oidc_client_secret
+    type: str
+    description: OIDC client secret.
+    default: '""'
+  - name: regal_secret_key
+    type: str
+    description: Key of at least 32 characters that encrypts app passwords and service keys.
+    default: '""'
+  - name: regal_environment_vars
+    type: dict
+    description: Environment variables passed to Regal.
+    default: 'BASE_URL: ''{{ regal_base_url }}''
+
+      REGAL_OIDC_ISSUER: ''{{ regal_oidc_issuer_url }}''
+
+      REGAL_OIDC_CLIENT_ID: ''{{ regal_oidc_client_id }}''
+
+      REGAL_OIDC_CLIENT_SECRET: ''{{ regal_oidc_client_secret }}''
+
+      REGAL_SECRET_KEY: ''{{ regal_secret_key }}'''
+  - name: regal_entrypoint
+    type: str
+    description: Optional container entrypoint override.
+    default: '""'
+  - name: regal_extra_files
+    type: list[dict]
+    description: Arbitrary file entries with src (controller path) or source (target path), dest, optional mount, mode, and template.
+    default: '[]'
+  - name: regal_extra_dirs
+    type: list[dict]
+    description: Arbitrary directory entries with src (controller directory) or source (target path), dest, optional mount and mode.
+    default: '[]'
+---
+
+import AnsibleRole from "../../../../../components/ansible/AnsibleRole.astro";
+
+<AnsibleRole />
